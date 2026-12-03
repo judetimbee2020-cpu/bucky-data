@@ -312,5 +312,22 @@ async function loginUser() {
   document.getElementById("accountMessage").innerText =
     error ? error.message : "Login successful!";
 }
-</script></body>
+</script> <!-- BUCKY DATA CUSTOMER DASHBOARD -->
+<div id="customerDashboard" style="display:none; background:#111; color:white; padding:20px; border-radius:12px; margin:20px 0;">
+  <h2 style="color:#d4af37;">BUCKY DATA DASHBOARD</h2>
+  <p>Welcome to your account!</p>
+
+  <div style="background:#222; padding:15px; border-radius:8px; margin:10px 0;">
+    <h3>Wallet Balance</h3>
+    <p style="color:#d4af37; font-size:24px;">₦0.00</p>
+  </div>
+
+  <button onclick="alert('Data purchase will be activated soon')">Buy Data</button>
+  <button onclick="alert('Airtime purchase will be activated soon')">Buy Airtime</button>
+  <button onclick="alert('Transaction history will be available soon')">Transaction History</button>
+
+  <p style="margin-top:20px;">
+    <button onclick="logoutUser()">Logout</button>
+  </p>
+</div> </body>
 </html>
