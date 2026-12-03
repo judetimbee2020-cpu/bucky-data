@@ -311,6 +311,8 @@ async function loginUser() {
 
   document.getElementById("accountMessage").innerText =
     error ? error.message : "Login successful!";
+}if (!error) {
+    document.getElementById("customerDashboard").style.display = "block";
 }
 </script> <!-- BUCKY DATA CUSTOMER DASHBOARD -->
 <div id="customerDashboard" style="display:none; background:#111; color:white; padding:20px; border-radius:12px; margin:20px 0;">
