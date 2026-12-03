@@ -304,7 +304,7 @@ async function loginUser() {
   const email = document.getElementById("loginEmail").value;
   const password = document.getElementById("loginPassword").value;
 
-  const { error } = await supabaseClient.auth.signInWithPassword({
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
     email: email,
     password: password
   });
@@ -314,13 +314,22 @@ async function loginUser() {
 
 if (!error) {
     document.getElementById("customerDashboard").style.display = "block";
+
+    document.getElementById("customerEmail").innerText = data.user.email;
+
+    document.getElementById("customerName").innerText =
+        data.user.user_metadata.full_name || "Customer";
+}
 }
 }
 </script> <!-- BUCKY DATA CUSTOMER DASHBOARD -->
 <div id="customerDashboard" style="display:none; background:#111; color:white; padding:20px; border-radius:12px; margin:20px 0;">
-  <h2 style="color:#d4af37;">BUCKY DATA DASHBOARD</h2>
-  <p>Welcome to your account!</p>
+  
+<h2 style="color:#d4af37;">BUCKY DATA DASHBOARD</h2>
 
+<p>Welcome, <span id="customerName">Customer</span>!</p>
+
+<p>Email: <span id="customerEmail">Loading...</span></p>
   <div style="background:#222; padding:15px; border-radius:8px; margin:10px 0;">
     <h3>Wallet Balance</h3>
     <p style="color:#d4af37; font-size:24px;">₦0.00</p>
