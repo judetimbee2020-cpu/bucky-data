@@ -318,7 +318,7 @@ if (!error) {
     document.getElementById("customerEmail").innerText = data.user.email;
 
     document.getElementById("customerName").innerText =
-        data.user.user_metadata.full_name || "Customer";
+        data.user.user_metadata?.full_name || "Customer";
 }
 }
 }
