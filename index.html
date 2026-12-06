@@ -321,7 +321,17 @@ if (!error) {
         data.user.user_metadata?.full_name || "Customer";
 }
 }
+async function logoutUser() {
+  const { error } = await supabaseClient.auth.signOut();
 
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  document.getElementById("customerDashboard").style.display = "none";
+  document.getElementById("accountMessage").innerText = "You have logged out successfully.";
+}
 </script> <!-- BUCKY DATA CUSTOMER DASHBOARD -->
 <div id="customerDashboard" style="display:none; background:#111; color:white; padding:20px; border-radius:12px; margin:20px 0;">
   
