@@ -333,24 +333,56 @@ async function logoutUser() {
   document.getElementById("accountMessage").innerText = "You have logged out successfully.";
 }
 </script> <!-- BUCKY DATA CUSTOMER DASHBOARD -->
-<div id="customerDashboard" style="display:none; background:#111; color:white; padding:20px; border-radius:12px; margin:20px 0;">
-  
-<h2 style="color:#d4af37;">BUCKY DATA DASHBOARD</h2>
+<!-- BUCKY DATA DASHBOARD -->
+<div id="customerDashboard" style="display:none; background:#080808; color:white; padding:20px; border-radius:18px; margin:20px 0; font-family:Arial,sans-serif;">
 
-<p>Welcome, <span id="customerName">Customer</span>!</p>
+  <h2 style="color:#d4af37; text-align:center;">BUCKY DATA</h2>
 
-<p>Email: <span id="customerEmail">Loading...</span></p>
-  <div style="background:#222; padding:15px; border-radius:8px; margin:10px 0;">
-    <h3>Wallet Balance</h3>
-    <p style="color:#d4af37; font-size:24px;">₦0.00</p>
+  <p style="font-size:20px;">Welcome, <span id="customerName">Customer</span>!</p>
+  <p>Email: <span id="customerEmail">Loading...</span></p>
+
+  <!-- WALLET -->
+  <div style="background:#171717; border:1px solid #d4af37; padding:20px; border-radius:15px;">
+    <p style="color:#d4af37;">WALLET BALANCE</p>
+    <h1 style="font-size:32px;">₦0.00</h1>
+
+    <button onclick="alert('Wallet funding will be activated soon')">＋ Top Up</button>
+    <button onclick="alert('Transaction history will be available soon')">History</button>
   </div>
 
-  <button onclick="alert('Data purchase will be activated soon')">Buy Data</button>
-  <button onclick="alert('Airtime purchase will be activated soon')">Buy Airtime</button>
-  <button onclick="alert('Transaction history will be available soon')">Transaction History</button>
+  <!-- QUICK ACTIONS -->
+  <h3 style="color:#d4af37; margin-top:25px;">QUICK ACTIONS</h3>
 
-  <p style="margin-top:20px;">
-    <button onclick="logoutUser()">Logout</button>
-  </p>
-</div> </body>
+  <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:12px;">
+
+    <button onclick="alert('Data service coming soon')">📶<br>Data</button>
+
+    <button onclick="alert('Airtime service coming soon')">📞<br>Airtime</button>
+
+    <button onclick="alert('Airtime swap coming soon')">🔄<br>Swap Airtime</button>
+
+    <button onclick="alert('Electricity payment coming soon')">⚡<br>Electricity</button>
+
+    <button onclick="alert('Cable TV payment coming soon')">📺<br>Cable TV</button>
+
+    <button onclick="alert('Exam PIN service coming soon')">🎓<br>Exams</button>
+
+    <button onclick="alert('Referral programme coming soon')">👥<br>Refer & Earn</button>
+
+    <button onclick="alert('Data card service coming soon')">🎫<br>Data Card</button>
+
+  </div>
+
+  <!-- SUPPORT -->
+  <div style="margin-top:25px; padding:15px; background:#171717; border-radius:12px;">
+    <h3 style="color:#d4af37;">Customer Support</h3>
+    <p>Need assistance with BUCKY DATA?</p>
+    <p>Call: 09167442103</p>
+  </div>
+
+  <button onclick="logoutUser()" style="margin-top:20px; padding:12px 25px; background:#d4af37; color:black; border:0; border-radius:8px; font-weight:bold;">
+    Logout
+  </button>
+
+</div></body>
 </html>
