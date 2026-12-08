@@ -299,8 +299,7 @@ async function registerUser() {
     error ? error.message :
     "Registration successful. Check your email for confirmation.";
 }
-
-async function loginUser() {
+  async function loginUser() {
   const email = document.getElementById("loginEmail").value;
   const password = document.getElementById("loginPassword").value;
 
@@ -312,14 +311,32 @@ async function loginUser() {
   document.getElementById("accountMessage").innerText =
     error ? error.message : "Login successful!";
 
-if (!error) {
+  if (!error) {
     document.getElementById("customerDashboard").style.display = "block";
 
     document.getElementById("customerEmail").innerText = data.user.email;
 
     document.getElementById("customerName").innerText =
-        data.user.user_metadata?.full_name || "Customer";
-}
+      data.user.user_metadata?.full_name || "Customer";
+
+    // Retrieve customer's wallet balance from Supabase
+    const { data: profile, error: profileError } = await supabaseClient
+      .from("profiles")
+      .select("wallet_balance")
+      .eq("id", data.user.id)
+      .single();
+
+    if (profileError) {
+      document.getElementById("walletBalance").innerText =
+        "Unable to load balance";
+    } else {
+      document.getElementById("walletBalance").innerText =
+        "₦" + Number(profile.wallet_balance).toLocaleString("en-NG", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+    }
+  }
 }
 async function logoutUser() {
   const { error } = await supabaseClient.auth.signOut();
