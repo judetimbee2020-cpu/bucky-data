@@ -376,6 +376,39 @@ async function logoutUser() {
     alert("Payment error: " + error.message);
   }
 }
+  async function verifyPaymentOnReturn() {
+  const params = new URLSearchParams(window.location.search);
+  const reference = params.get("reference") || params.get("trxref");
+
+  if (!reference) return;
+
+  try {
+    alert("Verifying your payment. Please wait...");
+
+    const { data, error } = await supabaseClient.functions.invoke(
+      "verify-paystack-payment",
+      {
+        body: { reference: reference }
+      }
+    );
+
+    if (error) throw error;
+
+    if (!data || data.success !== true) {
+      throw new Error(data?.error || "Payment verification failed");
+    }
+
+    alert("Payment verified successfully! Your wallet will be updated.");
+
+    window.history.replaceState({}, document.title, window.location.pathname);
+    window.location.reload();
+
+  } catch (error) {
+    alert("Verification error: " + error.message);
+  }
+}
+
+verifyPaymentOnReturn();
 </script> <!-- BUCKY DATA CUSTOMER DASHBOARD -->
 <!-- BUCKY DATA DASHBOARD -->
 <div id="customerDashboard" style="display:none; background:#080808; color:white; padding:20px; border-radius:18px; margin:20px 0; font-family:Arial,sans-serif;">
