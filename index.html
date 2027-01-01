@@ -386,7 +386,7 @@ async function logoutUser() {
     alert("Verifying your payment. Please wait...");
 
     const { data, error } = await supabaseClient.functions.invoke(
-      "quick-function"
+      "quick-function",
       {
         body: { reference: reference }
       }
